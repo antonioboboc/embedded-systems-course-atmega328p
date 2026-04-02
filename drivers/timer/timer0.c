@@ -19,13 +19,13 @@ void Timer0_Init(void) {
     TCCR0A |= (1 << WGM01);
     
     // Set Compare Match value for 1ms
-    OCR0A = 249;
+    OCR0A = 249; 
     
     // Enable Compare Match A Interrupt
     TIMSK0 |= (1 << OCIE0A);
     
     // Set Prescaler to 64
-    TCCR0B |= (1 << CS01) | (1 << CS00);
+    TCCR0B |= (1 << CS02) | (1 << CS00) ;
     
     // Enable global interrupts
     sei();
