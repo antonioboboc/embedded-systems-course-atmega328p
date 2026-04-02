@@ -2,6 +2,7 @@
 
 // System tick counter, increments every 1ms
 static volatile uint32_t system_millis = 0;
+static void (*timer0_callback)(void) =0;
 
 /**
  * @brief Initializes Timer0 as a System Tick generator (1ms interval).
@@ -30,6 +31,15 @@ void Timer0_Init(void) {
     sei();
 }
 
+
+void Timer0_InitCallback(void (*callback)(void)) {
+    timer0_callback = callback;
+    Timer0_Init();
+}
+
+
+
+
 /**
  * @brief Interrupt Service Routine for Timer0 Compare Match A.
  * 
@@ -38,6 +48,10 @@ void Timer0_Init(void) {
  */
 ISR(TIMER0_COMPA_vect) {
     system_millis++;
+
+    if(timer0_callback != 0) {
+        timer0_callback();
+    }
 }
 
 /**

@@ -2,20 +2,18 @@
 #include "drivers/timer/timer0.h"
 #include "bsp/nano.h"
 
-int main(void) {
-    
-    Timer0_Init();
+void led_callback(void) {
+    GPIO_Toggle(LED_BUILTIN);
+}
 
+
+int main(void) {
     
     GPIO_Init(LED_BUILTIN, GPIO_OUTPUT);
 
-    uint32_t last_time = 0;
+    Timer0_InitCallback(led_callback);
+    
+   while(1){
 
-    while (1) {
-            
-        if (Millis() - last_time >= 1000) {
-            last_time = Millis();
-            GPIO_Toggle(LED_BUILTIN);
-        }
-    }
+   }
 }

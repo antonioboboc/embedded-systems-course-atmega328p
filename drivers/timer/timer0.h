@@ -19,4 +19,6 @@ void Timer0_Init(void);
  */
 uint32_t Millis(void);
 
+void Timer0_InitCallback(void (*callback)(void));
+
 #endif // TIMER0_H
