@@ -1,17 +1,24 @@
 #include "drivers/gpio/gpio.h"
 #include "drivers/timer/timer0.h"
 #include "bsp/nano.h"
+#include "drivers/pwm/pwm.h"
+#include <util/delay.h>
 
-void led_callback(void) {
-    GPIO_Toggle(LED_BUILTIN);
-}
+
+//frecventa pvm =16mhz/prescaler * ocroa+1
+
+
+
 
 
 int main(void) {
     
-    GPIO_Init(LED_BUILTIN, GPIO_OUTPUT);
+    PWM_Init(D9,50);
 
-    Timer0_InitCallback(led_callback);
+    PWM_SetDutyCycle(D9,12);
+
+
+    
     
    while(1){
 
