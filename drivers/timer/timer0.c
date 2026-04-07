@@ -4,6 +4,8 @@
 static volatile uint32_t system_millis = 0;
 static void (*timer0_callback)(void) =0;
 
+
+
 /**
  * @brief Initializes Timer0 as a System Tick generator (1ms interval).
  * 

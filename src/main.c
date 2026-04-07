@@ -15,11 +15,8 @@ int main(void) {
     
     PWM_Init(D9,50);
 
-    PWM_SetDutyCycle(D9,12);
+    PWM_SetDutyCycle(D9,25);
 
-
-    
-    
    while(1){
 
    }
